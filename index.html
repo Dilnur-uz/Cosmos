@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KOSMOS | Koinot olami</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg: #03040b;
+            --card: #0b1020;
+            --blue: #00e5ff;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+            --white: #f8fafc;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1200px, 90%);
+            margin: auto;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 4vw, 48px);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title span {
+            color: var(--blue);
+            text-shadow: 0 0 25px #00e5ff66;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            text-align: center;
+            max-width: 650px;
+            line-height: 1.8;
+            margin: 0 auto 50px;
+        }
+
+        /* KOSMIK FON */
+
+        #spaceCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .space-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: #4f46e522;
+            filter: blur(120px);
+            top: -300px;
+            left: -200px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* HEADER */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: #03040be8;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #ffffff12;
+        }
+
+        .navbar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 25px;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .nav-button {
+            padding: 12px 20px;
+            border: 1px solid var(--blue);
+            border-radius: 30px;
+            color: var(--blue) !important;
+        }
+
+        .nav-button:hover {
+            background: var(--blue);
+            color: #03040b !important;
+        }
+
+        .menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 28px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            padding-top: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border: 1px solid #00e5ff44;
+            border-radius: 30px;
+            background: #00e5ff0b;
+            color: var(--blue);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 15px var(--blue);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .3;
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(38px, 5.5vw, 76px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .gradient {
+            background: linear-gradient(90deg,
+                    #00e5ff,
+                    #8b5cf6,
+                    #ec4899);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            color: #a5b4c8;
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 550px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            color: #03040b;
+            background: linear-gradient(120deg, #00e5ff, #67e8f9);
+            box-shadow: 0 0 30px #00e5ff30;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 45px #00e5ff66;
+        }
+
+        .btn-secondary {
+            border: 1px solid #ffffff30;
+            background: #ffffff08;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .hero-info {
+            display: flex;
+            gap: 35px;
+            margin-top: 45px;
+        }
+
+        .hero-info strong {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .hero-info span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* YER SAYYORASI */
+
+        .hero-visual {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+        }
+
+        .earth {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(ellipse at 25% 30%,
+                    #b7f5ff 0%,
+                    transparent 15%),
+                radial-gradient(ellipse at 65% 60%,
+                    #166534 0%,
+                    transparent 25%),
+                radial-gradient(ellipse at 40% 65%,
+                    #15803d 0%,
+                    transparent 20%),
+                radial-gradient(ellipse at 70% 25%,
+                    #2563eb 0%,
+                    #0c4a6e 60%,
+                    #020617 100%);
+
+            box-shadow:
+                inset -50px -30px 80px #000,
+                inset 20px 10px 35px #67e8f955,
+                0 0 40px #0ea5e966,
+                0 0 100px #2563eb55;
+
+            animation: earthFloat 6s ease-in-out infinite;
+        }
+
+        .earth::before {
+            content: "";
+            position: absolute;
+            inset: -10%;
+            background: repeating-linear-gradient(90deg,
+                    transparent 0 30px,
+                    #ffffff09 31px 32px);
+            animation: earthRotate 20s linear infinite;
+        }
+
+        .earth::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: linear-gradient(90deg,
+                    transparent 40%,
+                    #020617dd 100%);
+        }
+
+        @keyframes earthFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(5deg);
+            }
+        }
+
+        @keyframes earthRotate {
+            from {
+                transform: translateX(-100px);
+            }
+
+            to {
+                transform: translateX(100px);
+            }
+        }
+
+        .orbit {
+            position: absolute;
+            width: 430px;
+            height: 170px;
+            border: 1px solid #00e5ff55;
+            border-radius: 50%;
+            transform: rotate(-25deg);
+        }
+
+        .orbit-two {
+            width: 400px;
+            height: 280px;
+            border-color: #8b5cf644;
+            transform: rotate(55deg);
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 25px var(--blue);
+            top: 65px;
+            right: 55px;
+        }
+
+        .planet-label {
+            position: absolute;
+            bottom: 20px;
+            right: 0;
+            background: #0b1020dd;
+            border: 1px solid #ffffff20;
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 15px 20px;
+        }
+
+        .planet-label strong {
+            display: block;
+            color: var(--blue);
+            margin-bottom: 5px;
+        }
+
+        .planet-label span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* STATISTIKA */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #10172b, #080b17);
+            border: 1px solid #ffffff12;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .stat:hover {
+            border-color: #00e5ff55;
+            transform: translateY(-5px);
+        }
+
+        .stat h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 30px;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .stat p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .section-tag {
+            color: var(--blue);
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        /* SAYYORALAR */
+
+        .search-box {
+            max-width: 520px;
+            margin: 0 auto 40px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: #0b1020;
+            border: 1px solid #ffffff20;
+            color: white;
+            padding: 18px 22px;
+            border-radius: 14px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 25px #00e5ff15;
+        }
+
+        .planet-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .planet-card {
+            background: linear-gradient(145deg, #10172b, #070a14);
+            border: 1px solid #ffffff12;
+            border-radius: 22px;
+            padding: 30px 24px;
+            transition: .4s;
+            text-align: center;
+        }
+
+        .planet-card:hover {
+            transform: translateY(-8px);
+            border-color: #00e5ff66;
+            box-shadow: 0 15px 50px #00000055;
+        }
+
+        .planet-image {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            box-shadow: inset -20px -20px 30px #0008;
+            transition: .4s;
+        }
+
+        .planet-card:hover .planet-image {
+            transform: scale(1.08) rotate(10deg);
+        }
+
+        .mercury {
+            background: radial-gradient(circle at 30% 30%, #e5e7eb, #64748b 60%, #1e293b);
+        }
+
+        .venus {
+            background: radial-gradient(circle at 30% 30%, #fde68a, #b45309 60%, #451a03);
+        }
+
+        .earth-planet {
+            background: radial-gradient(circle at 30% 30%, #67e8f9, #2563eb 45%, #166534 70%, #020617);
+        }
+
+        .mars {
+            background: radial-gradient(circle at 30% 30%, #fecaca, #dc2626 55%, #450a0a);
+        }
+
+        .jupiter {
+            background: repeating-linear-gradient(0deg,
+                    #f5d0a9 0 12px,
+                    #a16207 12px 22px,
+                    #e7b98c 22px 30px);
+        }
+
+        .saturn {
+            background: radial-gradient(circle at 30% 30%, #fde68a, #a16207 65%, #451a03);
+        }
+
+        .uranus {
+            background: radial-gradient(circle at 30% 30%, #cffafe, #0891b2 60%, #164e63);
+        }
+
+        .neptune {
+            background: radial-gradient(circle at 30% 30%, #93c5fd, #1d4ed8 60%, #172554);
+        }
+
+        .planet-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .planet-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            min-height: 75px;
+        }
+
+        .planet-card button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            background: #00e5ff0c;
+            border: 1px solid #00e5ff44;
+            border-radius: 10px;
+            color: var(--blue);
+            transition: .3s;
+        }
+
+        .planet-card button:hover {
+            background: var(--blue);
+            color: #03040b;
+        }
+
+        /* QUYOSH TIZIMI */
+
+        .solar-wrapper {
+            background: radial-gradient(ellipse at center, #101b40, #03040b 75%);
+            border: 1px solid #ffffff12;
+            border-radius: 25px;
+            padding: 60px 20px;
+            overflow-x: auto;
+        }
+
+        .solar-system {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            min-width: 650px;
+            min-height: 170px;
+        }
+
+        .sun {
+            width: 90px;
+            height: 90px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff7ae, #facc15 45%, #ea580c);
+            box-shadow: 0 0 40px #facc1588, 0 0 90px #ea580c44;
+        }
+
+        .solar-planet {
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: inset -8px -8px 15px #0008;
+            animation: solarFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes solarFloat {
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .s-mercury {
+            width: 18px;
+            height: 18px;
+            background: #9ca3af;
+        }
+
+        .s-venus {
+            width: 28px;
+            height: 28px;
+            background: #d97706;
+        }
+
+        .s-earth {
+            width: 34px;
+            height: 34px;
+            background: #2563eb;
+        }
+
+        .s-mars {
+            width: 25px;
+            height: 25px;
+            background: #dc2626;
+        }
+
+        .s-jupiter {
+            width: 65px;
+            height: 65px;
+            background: #c08457;
+        }
+
+        .s-saturn {
+            width: 55px;
+            height: 55px;
+            background: #eab308;
+        }
+
+        .s-uranus {
+            width: 36px;
+            height: 36px;
+            background: #67e8f9;
+        }
+
+        .s-neptune {
+            width: 36px;
+            height: 36px;
+            background: #1d4ed8;
+        }
+
+        .solar-label {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 30px;
+            line-height: 1.8;
+        }
+
+        /* KOINOT HAQIDA */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-visual {
+            min-height: 380px;
+            border-radius: 25px;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 50% 50%, #8b5cf633, transparent 40%),
+                linear-gradient(135deg, #080d24, #10172b);
+            border: 1px solid #ffffff12;
+        }
+
+        .galaxy {
+            font-size: 150px;
+            filter: drop-shadow(0 0 40px #8b5cf688);
+            animation: galaxyFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes galaxyFloat {
+            50% {
+                transform: translateY(-15px) rotate(8deg);
+            }
+        }
+
+        .about-text h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .about-text h3 span {
+            color: var(--blue);
+        }
+
+        .about-text p {
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        /* MISSIYALAR */
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .mission-card {
+            background: linear-gradient(145deg, #10172b, #070a14);
+            border: 1px solid #ffffff12;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-8px);
+            border-color: #8b5cf666;
+        }
+
+        .mission-visual {
+            height: 180px;
+            display: grid;
+            place-items: center;
+            font-size: 75px;
+            background: radial-gradient(circle at center, #312e81, #020617);
+        }
+
+        .mission-content {
+            padding: 25px;
+        }
+
+        .mission-content h3 {
+            color: var(--blue);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .mission-content p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: #000b;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 520px;
+            padding: 40px;
+            border-radius: 22px;
+            background: #0b1020;
+            border: 1px solid #00e5ff55;
+            box-shadow: 0 0 80px #00e5ff20;
+            position: relative;
+            animation: modalIn .3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--blue);
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid #ffffff12;
+            padding: 45px 0;
+            background: #02030a;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-content p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--blue);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .hero-visual {
+                width: 350px;
+                height: 350px;
+            }
+
+            .earth {
+                width: 230px;
+                height: 230px;
+            }
+
+            .orbit {
+                width: 340px;
+            }
+
+            .orbit-two {
+                width: 340px;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .planet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            section {
+                padding: 80px 0;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 5%;
+                width: 90%;
+                padding: 25px;
+                background: #080d1c;
+                border: 1px solid #ffffff20;
+                border-radius: 15px;
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 130px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-info {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                margin-top: 20px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                width: 92%;
+            }
+
+            .hero h1 {
+                font-size: 37px;
+                letter-spacing: -1px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .hero-info {
+                gap: 20px;
+            }
+
+            .hero-info strong {
+                font-size: 20px;
+            }
+
+            .hero-visual {
+                width: 290px;
+                height: 290px;
+            }
+
+            .earth {
+                width: 180px;
+                height: 180px;
+            }
+
+            .orbit {
+                width: 280px;
+                height: 120px;
+            }
+
+            .orbit-two {
+                width: 270px;
+                height: 180px;
+            }
+
+            .planet-label {
+                right: -5px;
+                bottom: 0;
+            }
+
+            .planet-grid,
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat {
+                padding: 20px 10px;
+            }
+
+            .stat h2 {
+                font-size: 23px;
+            }
+
+            .stat p {
+                font-size: 11px;
+            }
+
+            .about-visual {
+                min-height: 260px;
+            }
+
+            .galaxy {
+                font-size: 110px;
+            }
+
+            .about-text h3 {
+                font-size: 23px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .modal-content {
+                padding: 35px 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="spaceCanvas"></canvas>
+    <div class="space-glow"></div>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                KOSMOS<span>.</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Bosh sahifa</a>
+                <a href="#planets">Sayyoralar</a>
+                <a href="#solar">Quyosh tizimi</a>
+                <a href="#about">Koinot</a>
+                <a href="#missions" class="nav-button">Missiyalar ↗</a>
+            </nav>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- BOSH SAHIFA -->
+
+        <section class="hero container" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    KOINOTNI KASHF ETING
+                </div>
+
+                <h1>
+                    CHEKSIZ<br>
+                    <span class="gradient">KOINOT</span><br>
+                    OLAMIGA SAYOHAT
+                </h1>
+
+                <p class="hero-description">
+                    Milliardlab yulduzlar, sirli sayyoralar va
+                    galaktikalar olamini o‘rganing.
+                    Koinotning eng ajoyib sirlarini kashf eting.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#planets" class="btn btn-primary">
+                        Sayyoralarni ko‘rish ↗
+                    </a>
+
+                    <a href="#about" class="btn btn-secondary">
+                        Koinot haqida
+                    </a>
+                </div>
+
+                <div class="hero-info">
+
+                    <div>
+                        <strong>8</strong>
+                        <span>Sayyoralar</span>
+                    </div>
+
+                    <div>
+                        <strong>1</strong>
+                        <span>Quyosh tizimi</span>
+                    </div>
+
+                    <div>
+                        <strong>∞</strong>
+                        <span>Koinot sirlari</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="orbit"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit-dot"></div>
+
+                <div class="earth"></div>
+
+                <div class="planet-label">
+                    <strong>PLANETA EARTH</strong>
+                    <span>Bizning uyimiz · Yer</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STATISTIKA -->
+
+        <section class="container" style="padding-top:20px;">
+
+            <div class="stats">
+
+                <div class="stat">
+                    <h2>8</h2>
+                    <p>Quyosh tizimidagi sayyoralar</p>
+                </div>
+
+                <div class="stat">
+                    <h2>4.6 mlrd</h2>
+                    <p>Yerning taxminiy yoshi</p>
+                </div>
+
+                <div class="stat">
+                    <h2>150 mln</h2>
+                    <p>Yerdan Quyoshgacha km</p>
+                </div>
+
+                <div class="stat">
+                    <h2>∞</h2>
+                    <p>Koinot sirlari</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SAYYORALAR -->
+
+        <section id="planets">
+
+            <div class="container">
+
+                <div class="section-tag">01 — SAYYORALAR</div>
+
+                <h2 class="section-title">
+                    SAYYORALAR <span>OLAMI</span>
+                </h2>
+
+                <p class="section-subtitle">
+                    Har bir sayyora o‘ziga xos sir va xususiyatlarga ega.
+                    Sayyorani tanlang va u haqida ko‘proq bilib oling.
+                </p>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Sayyorani qidiring..."
+                        aria-label="Sayyorani qidirish">
+                </div>
+
+                <div class="planet-grid" id="planetGrid">
+
+                    <article class="planet-card" data-name="merkuriy">
+                        <div class="planet-image mercury"></div>
+                        <h3>MERKURIY</h3>
+                        <p>Quyoshga eng yaqin va eng kichik sayyora.</p>
+                        <button onclick="showPlanet('Merkuriy')">Batafsil ↗</button>
+                    </article>
+
+                    <article class="planet-card" data-name="venera">
+                        <div class="planet-image venus"></div>
+                        <h3>VENERA</h3>
+                        <p>Qalin atmosferasi tufayli eng issiq sayyora.</p>
+                        <button onclick="showPlanet('Venera')">Batafsil ↗</button>
+                    </article>
+
+                    <article class="planet-card" data-name="yer">
+                        <div class="planet-image earth-planet"></div>
+                        <h3>YER</h3>
+                        <p>Biz yashaydigan, suyuq suv va hayot mavjud sayyora.</p>
+                        <button onclick="showPlanet('Yer')">Batafsil ↗</button>
+                    </article>
+
+                    <article class="planet-card" data-name="mars">
+                        <div class="planet-image mars"></div>
+                        <h3>MARS</h3>
+                        <p>Qizil sayyora. Olimlar uning qadimgi sharoitlarini o‘rganmoqda.</p>
+                        <button onclick="showPlanet('Mars')">Batafsil ↗</button>
+                    </article>
+
+                    <article class="planet-card" data-name="yupiter">
+                        <div class="planet-image jupiter"></div>
+                        <h3>YUPITER</h3>
+                        <p>Quyosh tizimidagi eng katta sayyora.</p>
+                        <button onclick="showPlanet('Yupiter')">Batafsil ↗</button>
+                    </article>
+
+                    <article class="planet-card" data-name="saturn">
+                        <div class="planet-image saturn"></div>
+                        <h3>SATURN</h3>
+                        <p>Muz va tosh bo‘laklaridan iborat halqalari bilan mashhur.</p>
+                        <button onclick="showPlanet('Saturn')">Batafsil ↗</button>
+                    </article>
+
+                    <article class="planet-card" data-name="uran">
+                        <div class="planet-image uranus"></div>
+                        <h3>URAN</h3>
+                        <p>O‘z o‘qi atrofida yonboshlab aylanadigan muz giganti.</p>
+                        <button onclick="showPlanet('Uran')">Batafsil ↗</button>
+                    </article>
+
+                    <article class="planet-card" data-name="neptun">
+                        <div class="planet-image neptune"></div>
+                        <h3>NEPTUN</h3>
+                        <p>Quyoshdan eng uzoq sayyora. Kuchli shamollari bilan mashhur.</p>
+                        <button onclick="showPlanet('Neptun')">Batafsil ↗</button>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- QUYOSH TIZIMI -->
+
+        <section id="solar">
+
+            <div class="container">
+
+                <div class="section-tag">02 — QUYOSH TIZIMI</div>
+
+                <h2 class="section-title">
+                    QUYOSH <span>TIZIMI</span>
+                </h2>
+
+                <p class="section-subtitle">
+                    Quyosh va uning atrofida harakatlanadigan sakkizta sayyora.
+                    Model sayyoralar ketma-ketligini ko‘rsatadi.
+                </p>
+
+                <div class="solar-wrapper">
+
+                    <div class="solar-system">
+
+                        <div class="sun" title="Quyosh"></div>
+
+                        <div class="solar-planet s-mercury" title="Merkuriy"></div>
+                        <div class="solar-planet s-venus" title="Venera"></div>
+                        <div class="solar-planet s-earth" title="Yer"></div>
+                        <div class="solar-planet s-mars" title="Mars"></div>
+                        <div class="solar-planet s-jupiter" title="Yupiter"></div>
+                        <div class="solar-planet s-saturn" title="Saturn"></div>
+                        <div class="solar-planet s-uranus" title="Uran"></div>
+                        <div class="solar-planet s-neptune" title="Neptun"></div>
+
+                    </div>
+
+                    <p class="solar-label">
+                        Quyosh → Merkuriy → Venera → Yer → Mars →
+                        Yupiter → Saturn → Uran → Neptun
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- KOINOT HAQIDA -->
+
+        <section id="about">
+
+            <div class="container">
+
+                <div class="section-tag">03 — KOINOT HAQIDA</div>
+
+                <h2 class="section-title">
+                    KOINOT <span>SIRLARI</span>
+                </h2>
+
+                <p class="section-subtitle">
+                    Bizning galaktikamizdan tortib, uzoq galaktikalargacha.
+                    Koinot insoniyat uchun hali ham ko‘plab sirlarni saqlaydi.
+                </p>
+
+                <div class="about-grid">
+
+                    <div class="about-visual">
+                        <div class="galaxy">🌌</div>
+                    </div>
+
+                    <div class="about-text">
+
+                        <h3>
+                            Koinot — <span>cheksiz imkoniyatlar</span> olami
+                        </h3>
+
+                        <p>
+                            Koinot barcha galaktikalar, yulduzlar,
+                            sayyoralar, gaz, chang va fazo-vaqtni
+                            o‘z ichiga olgan ulkan tizimdir.
+                        </p>
+
+                        <p>
+                            Biz yashaydigan Quyosh tizimi Somon Yo‘li
+                            galaktikasining bir qismidir. Quyosh esa
+                            milliardlab yulduzlardan biridir.
+                        </p>
+
+                        <p>
+                            Astronomlar teleskoplar va kosmik apparatlar
+                            yordamida koinotni o‘rganib, yangi kashfiyotlar
+                            qilmoqdalar.
+                        </p>
+
+                        <a href="#missions" class="btn btn-primary">
+                            Kosmik missiyalar ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- KOSMIK MISSIYALAR -->
+
+        <section id="missions">
+
+            <div class="container">
+
+                <div class="section-tag">04 — KOSMIK MISSIYALAR</div>
+
+                <h2 class="section-title">
+                    INSONIYATNING <span>KASHFIYOTLARI</span>
+                </h2>
+
+                <p class="section-subtitle">
+                    Kosmik tadqiqotlar insoniyatning koinotni o‘rganish
+                    imkoniyatlarini kengaytirmoqda.
+                </p>
+
+                <div class="mission-grid">
+
+                    <article class="mission-card">
+                        <div class="mission-visual">🌕</div>
+
+                        <div class="mission-content">
+                            <h3>APOLLO 11</h3>
+
+                            <p>
+                                1969-yilda insoniyat ilk bor Oy yuzasiga
+                                qadam qo‘ydi. Bu kosmik tadqiqotlar
+                                tarixidagi muhim voqea bo‘ldi.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="mission-card">
+                        <div class="mission-visual">🛰️</div>
+
+                        <div class="mission-content">
+                            <h3>HUBBLE TELESKOPI</h3>
+
+                            <p>
+                                1990-yilda uchirilgan Hubble teleskopi
+                                galaktikalar va uzoq kosmik obyektlarni
+                                kuzatishga yordam berdi.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="mission-card">
+                        <div class="mission-visual">🔴</div>
+
+                        <div class="mission-content">
+                            <h3>MARS TADQIQOTLARI</h3>
+
+                            <p>
+                                Marsga yuborilgan robotlar sayyora
+                                yuzasini o‘rganmoqda va uning qadimgi
+                                sharoitlari haqida ma’lumot yig‘moqda.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <div>
+                <a href="#home" class="logo">
+                    KOSMOS<span>.</span>
+                </a>
+
+                <p style="margin-top:15px;">
+                    Koinotni birgalikda kashf etamiz.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Bosh sahifa</a>
+                <a href="#planets">Sayyoralar</a>
+                <a href="#about">Koinot</a>
+            </div>
+
+        </div>
+
+        <div class="container" style="text-align:center; margin-top:35px; color:#64748b; font-size:12px;">
+
+            © 2026 KOSMOS. Barcha huquqlar himoyalangan.
+
+        </div>
+
+    </footer>
+
+    <!-- SAYYORA MA'LUMOT OYNASI -->
+
+    <div class="modal" id="planetModal">
+
+        <div class="modal-content">
+
+            <button class="close-modal" id="closeModal">×</button>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalText"></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // YULDUZLI FON
+
+        const canvas = document.getElementById("spaceCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let stars = [];
+        let width;
+        let height;
+
+        function resizeCanvas() {
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            width = window.innerWidth;
+            height = window.innerHeight;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            stars = [];
+
+            const count = Math.min(
+                Math.floor(width * height / 4500),
+                400
+            );
+
+            for (let i = 0; i < count; i++) {
+
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 1.8 + 0.2,
+                    speed: Math.random() * 0.3 + 0.05,
+                    alpha: Math.random()
+                });
+
+            }
+
+        }
+
+        function animateStars() {
+
+            ctx.clearRect(0, 0, width, height);
+
+            stars.forEach(star => {
+
+                star.y += star.speed;
+
+                if (star.y > height) {
+                    star.y = 0;
+                    star.x = Math.random() * width;
+                }
+
+                star.alpha += (Math.random() - 0.5) * 0.05;
+
+                star.alpha = Math.max(
+                    0.2,
+                    Math.min(1, star.alpha)
+                );
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    star.x,
+                    star.y,
+                    star.size,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle = `rgba(180,220,255,${star.alpha})`;
+                ctx.fill();
+
+            });
+
+            requestAnimationFrame(animateStars);
+
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+
+        resizeCanvas();
+        animateStars();
+
+
+        // MOBIL MENYU
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("active");
+
+            menuBtn.textContent =
+                navLinks.classList.contains("active") ? "✕" : "☰";
+
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+                menuBtn.textContent = "☰";
+
+            });
+
+        });
+
+
+        // SAYYORALAR MA'LUMOTLARI
+
+        const planets = {
+
+            "Merkuriy":
+                "Merkuriy Quyoshga eng yaqin sayyora. U Quyosh atrofida taxminan 88 kunda bir marta aylanadi. Merkuriy Quyosh tizimidagi eng kichik sayyoradir.",
+
+            "Venera":
+                "Venera Quyosh tizimidagi eng issiq sayyora. Uning qalin atmosferasi issiqlikni ushlab qoladi. Venera o‘lchami jihatidan Yerga yaqin.",
+
+            "Yer":
+                "Yer insoniyat yashaydigan sayyora. Uning yuzasining katta qismini suv qoplagan. Yer Quyosh atrofida taxminan 365,25 kunda bir marta aylanadi.",
+
+            "Mars":
+                "Mars qizil sayyora sifatida tanilgan. Uning ikkita tabiiy yo‘ldoshi bor: Fobos va Deymos. Olimlar Marsning qadimgi sharoitlarini o‘rganmoqda.",
+
+            "Yupiter":
+                "Yupiter Quyosh tizimidagi eng katta sayyora. U gaz giganti hisoblanadi. Uning mashhur Katta Qizil Dog‘i ulkan bo‘rondir.",
+
+            "Saturn":
+                "Saturn o‘zining halqalari bilan mashhur. Halqalari asosan muz, chang va tosh bo‘laklaridan tashkil topgan.",
+
+            "Uran":
+                "Uran muz giganti hisoblanadi. Uning aylanish o‘qi juda katta burchak ostida qiyshaygan. Shu sababli Uran yonboshlab aylanadi.",
+
+            "Neptun":
+                "Neptun Quyoshdan eng uzoqda joylashgan sayyora. U muz giganti hisoblanadi. Neptunda juda kuchli shamollar kuzatiladi."
+
+        };
+
+
+        // MODAL OYNASI
+
+        const modal = document.getElementById("planetModal");
+
+        function showPlanet(name) {
+
+            document.getElementById("modalTitle").textContent = name;
+
+            document.getElementById("modalText").textContent =
+                planets[name] || "Bu sayyora haqida ma'lumot topilmadi.";
+
+            modal.classList.add("active");
+
+        }
+
+        function closeModal() {
+            modal.classList.remove("active");
+        }
+
+        document.getElementById("closeModal")
+            .addEventListener("click", closeModal);
+
+        modal.addEventListener("click", event => {
+
+            if (event.target === modal) {
+                closeModal();
+            }
+
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeModal();
+            }
+
+        });
+
+
+        // SAYYORALARNI QIDIRISH
+
+        const searchInput = document.getElementById("searchInput");
+
+        searchInput.addEventListener("input", function () {
+
+            const value = this.value
+                .toLowerCase()
+                .trim();
+
+            document.querySelectorAll(".planet-card").forEach(card => {
+
+                const name = card.dataset.name;
+
+                card.style.display =
+                    name.includes(value) ? "" : "none";
+
+            });
+
+        });
+
+
+        // KARTALAR ANIMATSIYASI
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll(
+            ".planet-card, .mission-card, .stat"
+        ).forEach(card => {
+
+            card.style.opacity = "0";
+            card.style.transform = "translateY(25px)";
+
+            card.style.transition =
+                "opacity .7s ease, transform .7s ease";
+
+            observer.observe(card);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
